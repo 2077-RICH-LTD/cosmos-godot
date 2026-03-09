@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="LandDatabase" format=3 uid="uid://dcyepoktarlt"]
+
+[ext_resource type="Script" uid="uid://b5gf7c85sotif" path="res://scripts/data/land_def.gd" id="1_8yu34"]
+[ext_resource type="Script" uid="uid://di3hhlkun5l07" path="res://scripts/data/land_database.gd" id="2_750po"]
+[ext_resource type="Resource" uid="uid://dk6fik2r8msxs" path="res://assets/Data/Land/land_base.tres" id="2_jv5a4"]
+
+[resource]
+script = ExtResource("2_750po")
+lands = Array[ExtResource("1_8yu34")]([ExtResource("2_jv5a4")])
+metadata/_custom_type_script = "uid://di3hhlkun5l07"

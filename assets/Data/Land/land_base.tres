@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="LandDef" format=3 uid="uid://dk6fik2r8msxs"]
+
+[ext_resource type="Texture2D" uid="uid://dhxcawrtmoi2b" path="res://assets/icon.svg" id="1_6h6e0"]
+[ext_resource type="Script" uid="uid://b5gf7c85sotif" path="res://scripts/data/land_def.gd" id="2_oj4fy"]
+
+[resource]
+script = ExtResource("2_oj4fy")
+icon = ExtResource("1_6h6e0")
+metadata/_custom_type_script = "uid://b5gf7c85sotif"

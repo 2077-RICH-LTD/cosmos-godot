@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://ci1k22n4ispbb"]
+
+[ext_resource type="Script" uid="uid://cna8pcxxjid7c" path="res://scripts/game/grid_refresh.gd" id="1_hl0rc"]
+[ext_resource type="PackedScene" uid="uid://demk7or26bebd" path="res://assets/UI/grid_widget.tscn" id="2_6jsla"]
+[ext_resource type="Resource" uid="uid://c4t3uuqxh3p46" path="res://assets/Data/Monster/monster_database.tres" id="3_nrhd2"]
+[ext_resource type="Resource" uid="uid://dcyepoktarlt" path="res://assets/Data/Land/land_database.tres" id="4_dc2pf"]
+
+[node name="Node2D" type="Node2D" unique_id=1968987552]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=368763146]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1704686825]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(0.5, 0.5)
+
+[node name="GridContainer" type="GridContainer" parent="CanvasLayer/Control" unique_id=432975212]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -920.0
+offset_top = -400.0
+offset_right = -120.0
+offset_bottom = 400.0
+grow_horizontal = 0
+grow_vertical = 2
+pivot_offset = Vector2(0.5, 0)
+theme_override_constants/h_separation = 160
+theme_override_constants/v_separation = 160
+columns = 5
+script = ExtResource("1_hl0rc")
+grid_item = ExtResource("2_6jsla")
+monster_database = ExtResource("3_nrhd2")
+land_database = ExtResource("4_dc2pf")
