@@ -12,8 +12,8 @@ var icon : TextureRect
 var label = RichTextLabel
 
 func _ready() -> void:
-	icon = $VBoxContainer/TextureRect
-	label = $VBoxContainer/RichTextLabel
+	icon = $MarginContainer/VBoxContainer/TextureRect
+	label = $MarginContainer/VBoxContainer/RichTextLabel
 	
 func set_grid(_def, _type : GridType):
 	icon.texture = _def.icon;

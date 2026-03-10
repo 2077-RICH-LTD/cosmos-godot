@@ -7,7 +7,7 @@ extends GridContainer
 
 func _ready() -> void:
 	if grid_item == null:
-		grid_item = preload("res://assets/UI/grid_widget.tscn")
+		grid_item = preload("res://assets/ui/widget/grid_widget.tscn")
 		
 	grid_refresh()
 		
