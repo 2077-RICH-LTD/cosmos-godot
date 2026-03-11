@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://dk6ll5ce3r2wb"]
 
+[ext_resource type="Script" uid="uid://c5ljhppleo8t0" path="res://assets/scene/main_scene.gd" id="1_rlnwm"]
 [ext_resource type="Script" uid="uid://b1pqpfyce1b5i" path="res://scripts/ui/page_container.gd" id="1_sgea1"]
 [ext_resource type="PackedScene" uid="uid://bovenkuq3bbwv" path="res://assets/ui/panel/welcom_panel.tscn" id="2_xc76l"]
 [ext_resource type="PackedScene" uid="uid://ibo8lfnsxkpj" path="res://assets/ui/panel/battle_panel.tscn" id="3_puuxt"]
+[ext_resource type="PackedScene" uid="uid://jpooh02nelbp" path="res://assets/ui/panel/hero_choice_panel.tscn" id="4_5g0h0"]
 
 [node name="MainScene" type="Node2D" unique_id=701877788]
+script = ExtResource("1_rlnwm")
 
 [node name="SceneManager" type="Node2D" parent="." unique_id=1693155569]
 
@@ -29,3 +32,4 @@ grow_vertical = 2
 script = ExtResource("1_sgea1")
 welcome_panel = ExtResource("2_xc76l")
 battle_panel = ExtResource("3_puuxt")
+hero_choice_panel = ExtResource("4_5g0h0")

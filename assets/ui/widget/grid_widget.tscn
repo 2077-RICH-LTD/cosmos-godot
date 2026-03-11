@@ -19,6 +19,7 @@ script = ExtResource("1_p4cvv")
 layout_mode = 0
 offset_right = 150.0
 offset_bottom = 170.0
+pivot_offset = Vector2(0.5, 0.5)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=584156295]
 layout_mode = 2

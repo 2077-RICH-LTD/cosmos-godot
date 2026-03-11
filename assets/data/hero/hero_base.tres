@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="HeroDef" format=3 uid="uid://bny2njs4jl035"]
+
+[ext_resource type="Texture2D" uid="uid://dhxcawrtmoi2b" path="res://assets/raw/icon.svg" id="1_3duqj"]
+[ext_resource type="Script" uid="uid://byedscfl1yqrl" path="res://scripts/data/hero_def.gd" id="1_ckc7s"]
+
+[resource]
+script = ExtResource("1_ckc7s")
+icon = ExtResource("1_3duqj")
+metadata/_custom_type_script = "uid://byedscfl1yqrl"

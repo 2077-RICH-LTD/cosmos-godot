@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="HeroDatabase" format=3 uid="uid://cxoxggtn2vg24"]
+
+[ext_resource type="Script" uid="uid://byedscfl1yqrl" path="res://scripts/data/hero_def.gd" id="1_8q35m"]
+[ext_resource type="Script" uid="uid://dihqmgdh7fgpp" path="res://scripts/data/hero_database.gd" id="2_qpkda"]
+[ext_resource type="Resource" uid="uid://ysi3te70oeu3" path="res://assets/data/hero/hero_alice.tres" id="2_ylc8o"]
+[ext_resource type="Resource" uid="uid://dmfo4kc8svgg3" path="res://assets/data/hero/hero_bob.tres" id="3_xcmc6"]
+[ext_resource type="Resource" uid="uid://ba1d3o34wwees" path="res://assets/data/hero/hero_charlice.tres" id="4_7ln03"]
+
+[resource]
+script = ExtResource("2_qpkda")
+heros = Array[ExtResource("1_8q35m")]([ExtResource("2_ylc8o"), ExtResource("3_xcmc6"), ExtResource("4_7ln03")])
+metadata/_custom_type_script = "uid://dihqmgdh7fgpp"

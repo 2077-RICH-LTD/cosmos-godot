@@ -11,12 +11,14 @@ config_version=5
 [application]
 
 config/name="cosmos"
+run/main_scene="uid://dk6ll5ce3r2wb"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://assets/raw/icon.svg"
 
 [autoload]
 
 EventBus="*uid://d35y3k8mb47o0"
+GameGlobal="*uid://bauji7km5e867"
 
 [display]
 

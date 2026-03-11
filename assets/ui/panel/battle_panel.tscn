@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://ibo8lfnsxkpj"]
 
-[ext_resource type="Script" uid="uid://cna8pcxxjid7c" path="res://scripts/game/grid_refresh.gd" id="1_o1d3w"]
+[ext_resource type="Script" uid="uid://cna8pcxxjid7c" path="res://scripts/ui/grid_refresh.gd" id="1_o1d3w"]
 [ext_resource type="PackedScene" uid="uid://demk7or26bebd" path="res://assets/ui/widget/grid_widget.tscn" id="2_6dy5f"]
-[ext_resource type="Resource" uid="uid://c4t3uuqxh3p46" path="res://assets/data/Monster/monster_database.tres" id="3_p1wvx"]
-[ext_resource type="Resource" uid="uid://dcyepoktarlt" path="res://assets/data/Land/land_database.tres" id="4_y4slq"]
+[ext_resource type="Resource" uid="uid://c4t3uuqxh3p46" path="res://assets/data/monster/monster_database.tres" id="3_p1wvx"]
+[ext_resource type="Resource" uid="uid://dcyepoktarlt" path="res://assets/data/land/land_database.tres" id="4_y4slq"]
 
 [node name="BattlePanel" type="Control" unique_id=199901056]
 layout_mode = 3
