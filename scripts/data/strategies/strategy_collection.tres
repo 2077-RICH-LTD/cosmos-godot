@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="StrategyConfigCollection" format=3 uid="uid://cngw8w75omuyt"]
+
+[ext_resource type="Script" uid="uid://b3d51hkl4xus7" path="res://scripts/game/common/strategy_config_resource.gd" id="1_571tm"]
+[ext_resource type="Script" uid="uid://bdorye75pncha" path="res://scripts/game/common/strategy_config_collection.gd" id="1_nossq"]
+[ext_resource type="Resource" uid="uid://c4skc2tqtsp15" path="res://scripts/data/strategies/collection_strategy.tres" id="2_kif5m"]
+
+[resource]
+script = ExtResource("1_nossq")
+available_configs = Array[ExtResource("1_571tm")]([ExtResource("2_kif5m")])

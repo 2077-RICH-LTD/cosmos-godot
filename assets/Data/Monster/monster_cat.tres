@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="MonsterDef" format=3 uid="uid://dwlio3k508r8w"]
+
+[ext_resource type="Texture2D" uid="uid://dhxcawrtmoi2b" path="res://assets/raw/icon.svg" id="1_4krmf"]
+[ext_resource type="Script" uid="uid://ck42sp7sjlo5i" path="res://scripts/data/monster_def.gd" id="2_g10i4"]
+
+[resource]
+script = ExtResource("2_g10i4")
+id = 3
+name = "Cats Gang"
+hp = 200
+attack = 5
+icon = ExtResource("1_4krmf")
+metadata/_custom_type_script = "uid://ck42sp7sjlo5i"

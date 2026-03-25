@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="PlanetDef" format=3 uid="uid://dbk4j2l5lnrs8"]
+
+[ext_resource type="Script" uid="uid://3ivbqsxdetg2" path="res://scripts/data/spawner_def.gd" id="1_ebhhl"]
+[ext_resource type="Script" uid="uid://3f5wi4vu06bp" path="res://scripts/data/planet_def.gd" id="3_q4uce"]
+
+[sub_resource type="Resource" id="Resource_ebhhl"]
+script = ExtResource("1_ebhhl")
+metadata/_custom_type_script = "uid://3ivbqsxdetg2"
+
+[resource]
+script = ExtResource("3_q4uce")
+land_spawner = Array[ExtResource("1_ebhhl")]([SubResource("Resource_ebhhl")])
+metadata/_custom_type_script = "uid://3f5wi4vu06bp"
