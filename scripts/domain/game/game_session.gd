@@ -55,6 +55,9 @@ func bootstrap_from_def(session_def: GameSessionDefScript) -> void:
 	_apply_planet_def(session_def.planet_def, session_def.default_terrain)
 	_debug_print_map_summary("bootstrap_from_def")
 
+## Iterates every cell of [member planet_map] and applies terrain and monster
+## features according to the weighted spawner arrays in [param planet_def].
+## [param fallback_terrain] is used when no land spawner wins the roll.
 func _apply_planet_def(planet_def, fallback_terrain) -> void:
 	if planet_map == null or planet_def == null:
 		return
@@ -63,21 +66,26 @@ func _apply_planet_def(planet_def, fallback_terrain) -> void:
 		if cell == null:
 			return
 
+		# Pick a terrain from the weighted land pool; fall back to the default terrain.
 		var terrain_def = _pick_weighted_resource(planet_def.land_spawner)
 		if terrain_def != null and terrain_def is TerrainDefScript and _roll_percent(int(planet_def.land_weight)):
 			cell.terrain_def = terrain_def
 		elif fallback_terrain != null:
 			cell.terrain_def = fallback_terrain
 
-		if planet_def.monster_spawner != null and _roll_percent(int(planet_def.monster_weight)):
+		# Pick a monster spawner from the weighted array (mirrors land_spawner logic).
+		var monster_res = _pick_weighted_resource(planet_def.monster_spawner)
+		if monster_res != null and _roll_percent(int(planet_def.monster_weight)):
 			var feature = _build_feature_from_resource(
-				planet_def.monster_spawner.res,
+				monster_res,
 				"cell_%d_%d" % [cell.x, cell.y]
 			)
 			if feature != null:
 				cell.set_feature(feature)
 	)
 
+## Instantiates the correct entity type for [param definition] and assigns
+## [param entity_id] to it.  Returns [code]null[/code] for unrecognised types.
 func _build_feature_from_resource(definition, entity_id: String):
 	if definition == null:
 		return null
@@ -94,6 +102,9 @@ func _build_feature_from_resource(definition, entity_id: String):
 
 	return null
 
+## Performs a single weighted random draw over [param spawner_defs] and returns
+## the winning [code]SpawnerDef.res[/code], or [code]null[/code] if the array is
+## empty or all weights are zero.
 func _pick_weighted_resource(spawner_defs: Array):
 	if spawner_defs.is_empty():
 		return null
@@ -123,6 +134,8 @@ func _pick_weighted_resource(spawner_defs: Array):
 
 	return null
 
+## Returns [code]true[/code] with probability equal to [param weight] percent
+## (clamped: 0 always fails, 100 always succeeds).
 func _roll_percent(weight: int) -> bool:
 	if weight <= 0:
 		return false
