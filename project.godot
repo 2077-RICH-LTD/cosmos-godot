@@ -17,8 +17,8 @@ config/icon="res://assets/raw/icon.svg"
 
 [autoload]
 
-EventBus="*uid://d35y3k8mb47o0"
 GameGlobal="*uid://bauji7km5e867"
+EventBus="*uid://d35y3k8mb47o0"
 
 [display]
 

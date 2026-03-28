@@ -2,8 +2,6 @@
 
 [ext_resource type="Script" uid="uid://cna8pcxxjid7c" path="res://scripts/ui/grid_refresh.gd" id="1_o1d3w"]
 [ext_resource type="PackedScene" uid="uid://demk7or26bebd" path="res://assets/ui/widget/grid_widget.tscn" id="2_6dy5f"]
-[ext_resource type="Resource" uid="uid://c4t3uuqxh3p46" path="res://assets/data/monster/monster_database.tres" id="3_p1wvx"]
-[ext_resource type="Resource" uid="uid://dcyepoktarlt" path="res://assets/data/land/land_database.tres" id="4_y4slq"]
 
 [node name="BattlePanel" type="Control" unique_id=199901056]
 layout_mode = 3
@@ -34,5 +32,3 @@ theme_override_constants/v_separation = 170
 columns = 5
 script = ExtResource("1_o1d3w")
 grid_item = ExtResource("2_6dy5f")
-monster_database = ExtResource("3_p1wvx")
-land_database = ExtResource("4_y4slq")
