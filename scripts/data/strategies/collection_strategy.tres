@@ -1,6 +1,0 @@
-[gd_resource type="Resource" script_class="StrategyConfigResource" format=3 uid="uid://c4skc2tqtsp15"]
-
-[ext_resource type="Script" uid="uid://b3d51hkl4xus7" path="res://scripts/game/common/strategy_config_resource.gd" id="1_yxol2"]
-
-[resource]
-script = ExtResource("1_yxol2")
