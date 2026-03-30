@@ -5,8 +5,6 @@ const GameSessionDefScript = preload("res://scripts/data/game_session_def.gd")
 const TerrainDefScript = preload("res://scripts/domain/grid/terrain_def.gd")
 const ResourceNodeDefScript = preload("res://scripts/domain/grid/resource_node_def.gd")
 const GridFeatureDefBaseScript = preload("res://scripts/domain/grid/grid_feature_def_base.gd")
-const ResourceNodeEntityScript = preload("res://scripts/domain/grid/resource_node_entity.gd")
-const GridFeatureEntityScript = preload("res://scripts/domain/grid/grid_feature_entity.gd")
 
 var warship: ShipEntity
 var planet_map: PlanetMap
@@ -41,7 +39,11 @@ func bootstrap_from_def(session_def: GameSessionDefScript) -> void:
 
 	warship = ShipEntity.new()
 	if session_def.ship_def != null:
-		warship.setup_from_ship_def(session_def.ship_def, session_def.ship_entity_id)
+		var built_ship = session_def.ship_def.instantiate_entity(session_def.ship_entity_id)
+		if built_ship is ShipEntity:
+			warship = built_ship
+		else:
+			warship.setup_from_ship_def(session_def.ship_def, session_def.ship_entity_id)
 
 	planet_map = PlanetMap.new()
 	var built_from_preset := false
@@ -89,14 +91,20 @@ func _apply_planet_def(planet_def, fallback_terrain) -> void:
 func _build_feature_from_resource(definition, entity_id: String):
 	if definition == null:
 		return null
+	if definition.has_method("instantiate_entity"):
+		var instantiated = definition.instantiate_entity(entity_id)
+		if instantiated != null:
+			return instantiated
 
 	if definition is ResourceNodeDefScript:
-		var resource_node = ResourceNodeEntityScript.new()
+		push_warning("Using legacy ResourceNodeDef fallback instantiation for %s" % entity_id)
+		var resource_node = ResourceNodeEntity.new()
 		resource_node.setup_from_resource_def(definition, entity_id)
 		return resource_node
 
 	if definition is GridFeatureDefBaseScript:
-		var feature = GridFeatureEntityScript.new()
+		push_warning("Using legacy GridFeatureDef fallback instantiation for %s" % entity_id)
+		var feature = GridFeatureEntity.new()
 		feature.setup_from_def(definition, entity_id)
 		return feature
 
@@ -185,3 +193,43 @@ func start_new_round() -> int:
 		return 0
 	round_state.advance_round()
 	return round_state.index
+
+func debug_upgrade_warship_definition(upgrades := {"base_stats": {"attack": 30.0, "max_health": 150.0}}) -> void:
+	if warship == null:
+		push_warning("[GameSession] debug_upgrade_warship_definition skipped: warship is null")
+		return
+	_debug_print_warship_state("before upgrade")
+	warship.upgrade_definition(upgrades)
+	_debug_print_warship_state("after upgrade")
+
+func debug_replace_warship_definition(new_ship_def) -> void:
+	if warship == null:
+		push_warning("[GameSession] debug_replace_warship_definition skipped: warship is null")
+		return
+	if new_ship_def == null:
+		push_warning("[GameSession] debug_replace_warship_definition skipped: new_ship_def is null")
+		return
+	_debug_print_warship_state("before replace")
+	warship.replace_definition(new_ship_def, true)
+	_debug_print_warship_state("after replace")
+
+func debug_demo_warship_runtime_def_flow(replacement_ship_def = null) -> void:
+	print("[GameSession] debug_demo_warship_runtime_def_flow started")
+	debug_upgrade_warship_definition()
+	if replacement_ship_def != null:
+		debug_replace_warship_definition(replacement_ship_def)
+	print("[GameSession] debug_demo_warship_runtime_def_flow finished")
+
+func _debug_print_warship_state(label: String) -> void:
+	if warship == null:
+		print("[GameSession] warship %s -> null" % label)
+		return
+	var attack_value: float = warship.stat_block.get_value("attack", 0.0)
+	var max_health_value: float = warship.stat_block.get_value("max_health", 0.0)
+	var def_id := ""
+	if warship.definition != null:
+		def_id = String(warship.definition.get("definition_id"))
+	print(
+		"[GameSession] warship %s -> id=%s def=%s attack=%.2f max_health=%.2f hp=%.2f" %
+		[label, warship.entity_id, def_id, attack_value, max_health_value, warship.current_health]
+	)

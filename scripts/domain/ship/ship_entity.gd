@@ -9,8 +9,14 @@ var cargo: Dictionary = {}
 func setup_from_ship_def(p_definition, p_entity_id := "") -> void:
 	entity_type = "ship"
 	setup_from_combat_def(p_definition, p_entity_id)
-	crew_capacity = p_definition.crew_capacity
-	cargo_capacity = p_definition.cargo_capacity
+
+func _on_definition_applied(p_definition) -> void:
+	super._on_definition_applied(p_definition)
+	entity_type = "ship"
+	if p_definition == null:
+		return
+	crew_capacity = int(p_definition.get("crew_capacity", crew_capacity))
+	cargo_capacity = int(p_definition.get("cargo_capacity", cargo_capacity))
 
 func add_crew(crew) -> bool:
 	if crew == null:

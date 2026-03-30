@@ -5,10 +5,17 @@ var current_health: float = 0.0
 var current_shield: float = 0.0
 
 func setup_from_combat_def(p_definition, p_entity_id := "") -> void:
-	p_definition.setup_default_combat_stats()
 	setup_from_def(p_definition, p_entity_id)
-	current_health = stat_block.get_value("max_health", p_definition.max_health)
-	current_shield = stat_block.get_value("shield", p_definition.shield)
+
+func _on_definition_applied(_definition) -> void:
+	var max_health: float = stat_block.get_value("max_health", 100.0)
+	var max_shield: float = stat_block.get_value("shield", 0.0)
+	if current_health <= 0.0 and current_shield <= 0.0:
+		current_health = max_health
+		current_shield = max_shield
+		return
+	current_health = min(max(current_health, 0.0), max_health)
+	current_shield = min(max(current_shield, 0.0), max_shield)
 
 func is_alive() -> bool:
 	return current_health > 0.0

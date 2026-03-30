@@ -11,6 +11,12 @@ func setup_from_crew_def(p_definition, p_entity_id := "") -> void:
 	setup_from_def(p_definition, p_entity_id)
 	state_id = CrewStateScript.ACTIVE
 
+func _on_definition_applied(p_definition) -> void:
+	super._on_definition_applied(p_definition)
+	entity_type = "crew"
+	if state_id.is_empty():
+		state_id = CrewStateScript.ACTIVE
+
 func assign_to_ship(ship) -> void:
 	owner_ship = ship
 	if ship == null:
