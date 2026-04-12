@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://uthfu82aitsd"]
+
+[ext_resource type="Script" uid="uid://bqjkbrqcqgv7s" path="res://scripts/domain/grid/tile_controller.gd" id="1_j1jdc"]
+
+[node name="Tile" type="Node2D" unique_id=1255685233]
+
+[node name="Node2D" type="Node2D" parent="." unique_id=83604086]
+position = Vector2(480, 0)
+script = ExtResource("1_j1jdc")
+tile_width = 128
+tile_height = 128
+tile_offset = Vector2(12, 12)
+enable_test_mode = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=561225769]
+position = Vector2(0, 3)
+drag_left_margin = 0.0
+drag_top_margin = 0.0
+drag_right_margin = 0.0
+drag_bottom_margin = 0.0
