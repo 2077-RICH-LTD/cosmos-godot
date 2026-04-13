@@ -5,7 +5,11 @@ class_name TileController
 @export var tile_height: int = 64
 @export var tile_offset: Vector2 = Vector2.ZERO
 @export var default_tile_type: int = TileType.Value.GRASS
+@export var randomize_tile_type: bool = true
 @export var default_resource_amount: int = 0
+@export var randomize_resource_amount: bool = true
+@export var resource_amount_min: int = 0
+@export var resource_amount_max: int = 10
 
 # Preferred entry point for repeated grid updates.
 func regenerate_tiles(reference_node: Node2D = null) -> void:
@@ -36,13 +40,15 @@ func get_tiles() -> Array[Tile]:
 	return result
 
 func _create_item(row: int, col: int) -> Node2D:
+	var tile_type: int = TileType.random_value() if randomize_tile_type else default_tile_type
+	var resource_amount: int = randi_range(resource_amount_min, resource_amount_max) if randomize_resource_amount else default_resource_amount
 	var tile_data: GridTileData = GridTileData.new({
 		"x": col,
 		"y": row,
 		"width": tile_width,
 		"height": tile_height,
-		"tile_type": default_tile_type,
-		"resource_amount": default_resource_amount,
+		"tile_type": tile_type,
+		"resource_amount": resource_amount,
 	})
 	var tile: Tile = Tile.new()
 	tile.initialize(tile_data)

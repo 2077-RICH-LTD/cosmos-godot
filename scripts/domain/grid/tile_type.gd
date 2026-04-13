@@ -17,3 +17,8 @@ static func to_texture_path(tile_type: int) -> String:
 			return "res://assets/core/tile/mountain.png"
 		_:
 			return ""
+
+# Returns a random TileType value.
+static func random_value() -> Value:
+	var values: Array = Value.values()
+	return values[randi() % values.size()] as Value
