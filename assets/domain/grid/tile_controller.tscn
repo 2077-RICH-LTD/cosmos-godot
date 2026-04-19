@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://c1a13y0uahlre"]
+
+[ext_resource type="Script" uid="uid://bqjkbrqcqgv7s" path="res://scripts/domain/grid/tile_controller.gd" id="1_tc"]
+[ext_resource type="PackedScene" uid="uid://dy2mtwbkplx6u" path="res://assets/domain/grid/tile_node_base.tscn" id="2_0uulq"]
+[ext_resource type="Script" uid="uid://dqof0rd3753uk" path="res://scripts/domain/grid/weighted_tile_scene.gd" id="3_5w6vt"]
+[ext_resource type="PackedScene" uid="uid://celfxgj82mi4l" path="res://assets/domain/grid/red.tscn" id="4_cpypd"]
+[ext_resource type="PackedScene" uid="uid://buvorjd42cqlp" path="res://assets/domain/grid/black.tscn" id="5_c7uul"]
+[ext_resource type="PackedScene" uid="uid://bykoxgkxq6iny" path="res://assets/domain/grid/green.tscn" id="6_nrq7c"]
+
+[sub_resource type="Resource" id="Resource_8lpxp"]
+script = ExtResource("3_5w6vt")
+scene = ExtResource("4_cpypd")
+metadata/_custom_type_script = "uid://dqof0rd3753uk"
+
+[sub_resource type="Resource" id="Resource_dj37w"]
+script = ExtResource("3_5w6vt")
+scene = ExtResource("5_c7uul")
+metadata/_custom_type_script = "uid://dqof0rd3753uk"
+
+[sub_resource type="Resource" id="Resource_25wa4"]
+script = ExtResource("3_5w6vt")
+scene = ExtResource("6_nrq7c")
+metadata/_custom_type_script = "uid://dqof0rd3753uk"
+
+[node name="TileController" type="Node2D" unique_id=1792671935]
+script = ExtResource("1_tc")
+tile_scene = ExtResource("2_0uulq")
+tile_entries = Array[ExtResource("3_5w6vt")]([SubResource("Resource_8lpxp"), SubResource("Resource_dj37w"), SubResource("Resource_25wa4")])
+rows = 5
+cols = 5

@@ -7,7 +7,7 @@ enum Value {
 	MOUNTAIN
 }
 
-static func to_texture_path(tile_type: int) -> String:
+static func to_texture_path(tile_type: Value) -> String:
 	match tile_type:
 		Value.GRASS:
 			return "res://assets/core/tile/grass.png"

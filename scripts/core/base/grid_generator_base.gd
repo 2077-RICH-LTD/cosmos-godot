@@ -1,5 +1,5 @@
 extends Node2D
-class_name NxMGeneratorBase
+class_name GridGeneratorBase
 
 enum AnchorMode {
 	TOP_LEFT,
@@ -11,11 +11,12 @@ enum AnchorMode {
 @export var anchor_mode: AnchorMode = AnchorMode.CENTER
 @export var reference_node_path: NodePath
 @export var auto_generate_on_ready: bool = true
-@export var enable_test_mode: bool = false
-@export var show_test_labels_in_world: bool = true
+@export var item_scene: PackedScene = null
+@export var item_width: int = 64
+@export var item_height: int = 64
+@export var item_offset: Vector2 = Vector2.ZERO
 
 var _generated_items: Array[Node2D] = []
-var _test_labels: Array[Label] = []
 
 func _ready() -> void:
 	if auto_generate_on_ready:
@@ -42,16 +43,8 @@ func generate_items(reference_node: Node2D = null) -> void:
 			item.position = _calculate_item_position(row, col)
 			parent_node.add_child(item)
 			_generated_items.append(item)
-	if enable_test_mode:
-		if show_test_labels_in_world:
-			_render_item_center_world_labels(parent_node)
-		else:
-			_clear_test_labels()
-	else:
-		_clear_test_labels()
 
 func clear_items() -> void:
-	_clear_test_labels()
 	for item in _generated_items:
 		if is_instance_valid(item):
 			item.queue_free()
@@ -68,30 +61,42 @@ func set_anchor_mode(new_anchor_mode: AnchorMode, rebuild: bool = true) -> void:
 	if rebuild:
 		regenerate_items()
 
+func set_item_offset(new_offset: Vector2, rebuild: bool = true) -> void:
+	item_offset = new_offset
+	if rebuild:
+		regenerate_items()
+
 func regenerate_items_from_node(reference_node: Node2D) -> void:
 	regenerate_items(reference_node)
 
 func get_items() -> Array[Node2D]:
 	return _generated_items.duplicate()
 
-# Subclasses must create and return a Node2D instance for each grid cell.
+func get_item(x: int, y: int) -> Node2D:
+	if x < 0 or x >= cols or y < 0 or y >= rows:
+		return null
+	return get_item_at(y * cols + x)
+
+func get_item_at(n: int) -> Node2D:
+	if n < 0 or n >= _generated_items.size():
+		return null
+	return _generated_items[n]
+
+# Default implementation instantiates item_scene if assigned.
+# Subclasses may override for custom creation logic.
 func _create_item(_row: int, _col: int) -> Node2D:
-	return null
+	if item_scene == null:
+		return null
+	return item_scene.instantiate() as Node2D
 
 func _get_cell_size() -> Vector2:
-	return Vector2(64.0, 64.0)
+	return Vector2(float(item_width), float(item_height))
 
 func _get_item_offset() -> Vector2:
-	return Vector2.ZERO
+	return item_offset
 
 func _convert_center_to_item_position(item_center_position: Vector2, _item_size: Vector2) -> Vector2:
 	return item_center_position
-
-func _get_item_center_world(item: Node2D) -> Vector2:
-	return item.global_position
-
-func _get_debug_label_world_offset(_item: Node2D) -> Vector2:
-	return Vector2.ZERO
 
 func _calculate_item_position(row: int, col: int) -> Vector2:
 	var item_size: Vector2 = _get_cell_size()
@@ -110,27 +115,3 @@ func _resolve_parent_node(reference_node: Node2D) -> Node2D:
 		if node_from_path != null:
 			return node_from_path
 	return self
-
-func _render_item_center_world_labels(parent_node: Node2D) -> void:
-	_clear_test_labels()
-	for item in _generated_items:
-		if not is_instance_valid(item):
-			continue
-		var center_world: Vector2 = _get_item_center_world(item)
-		var center_local: Vector2 = parent_node.to_local(center_world)
-		var label: Label = Label.new()
-		label.text = "(%.1f, %.1f)" % [center_world.x, center_world.y]
-		label.size = Vector2(140.0, 20.0)
-		label.position = center_local - label.size * 0.5 + _get_debug_label_world_offset(item)
-		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		label.add_theme_font_size_override("font_size", 12)
-		label.modulate = Color(1.0, 0.95, 0.3)
-		label.z_index = 100
-		parent_node.add_child(label)
-		_test_labels.append(label)
-
-func _clear_test_labels() -> void:
-	for label in _test_labels:
-		if is_instance_valid(label):
-			label.queue_free()
-	_test_labels.clear()

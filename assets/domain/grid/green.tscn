@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bykoxgkxq6iny"]
+
+[ext_resource type="Script" uid="uid://dogvtta1x4n2u" path="res://scripts/domain/grid/tile.gd" id="1_b1g2j"]
+[ext_resource type="Texture2D" uid="uid://dhxcawrtmoi2b" path="res://assets/raw/icon.svg" id="2_e0qc5"]
+
+[node name="Tile" type="Node2D" unique_id=1338212208]
+script = ExtResource("1_b1g2j")
+
+[node name="_sprite" type="Sprite2D" parent="." unique_id=670558711]
+texture = ExtResource("2_e0qc5")
+
+[node name="_amount_label" type="Label" parent="." unique_id=123456789]
+offset_left = -64.0
+offset_top = 60.0
+offset_right = 64.0
+offset_bottom = 92.0
+text = "Amount"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="." unique_id=111276299]
+custom_minimum_size = Vector2(64, 32)
+offset_left = -32.0
+offset_top = -65.0
+offset_right = 32.0
+offset_bottom = -33.0
+text = "GREEN"
+horizontal_alignment = 1
+vertical_alignment = 1
