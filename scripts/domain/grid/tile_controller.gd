@@ -18,6 +18,18 @@ func get_tiles() -> Array[Tile]:
 			result.append(tile)
 	return result
 
+func get_tile_at_global_position(global_position: Vector2) -> Tile:
+	var query: PhysicsPointQueryParameters2D = PhysicsPointQueryParameters2D.new()
+	query.position = global_position
+	query.collide_with_areas = true
+	query.collide_with_bodies = false
+	var results: Array[Dictionary] = get_world_2d().direct_space_state.intersect_point(query)
+	for result in results:
+		var tile: Tile = result.get("collider") as Tile
+		if tile != null:
+			return tile
+	return null
+
 func _create_item(row: int, col: int) -> Node2D:
 	var scene: PackedScene = _pick_tile_scene()
 	if scene == null:

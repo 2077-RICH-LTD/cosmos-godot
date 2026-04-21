@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://s86cggdm3fdl" path="res://scripts/domain/deck/agent.gd" id="1_yrixo"]
 [ext_resource type="Texture2D" uid="uid://dhxcawrtmoi2b" path="res://assets/raw/icon.svg" id="2_gcj1o"]
 
-[node name="Agent" type="Node2D" unique_id=760025036]
+[node name="Agent2" type="Node2D" unique_id=760025036]
 script = ExtResource("1_yrixo")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=108842371]
@@ -14,10 +14,3 @@ offset_left = -23.0
 offset_top = 63.0
 offset_right = 17.0
 offset_bottom = 86.0
-
-[node name="SkillBar" type="ProgressBar" parent="." unique_id=987654321]
-offset_left = -32.0
-offset_top = 70.0
-offset_right = 32.0
-offset_bottom = 82.0
-show_percentage = false

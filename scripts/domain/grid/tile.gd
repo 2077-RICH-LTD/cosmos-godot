@@ -11,7 +11,7 @@ var tile_type: TileType.Value = TileType.Value.GRASS
 var resource_amount: int = 0
 
 @onready var _sprite: Sprite2D = $_sprite
-@onready var _amount_label: Label = $_amount_label
+@onready var _amount_label: Label = $_sprite/Control/_amount_label
 
 func _ready() -> void:
 	render_tile()

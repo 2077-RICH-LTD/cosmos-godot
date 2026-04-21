@@ -3,17 +3,37 @@
 [ext_resource type="Script" uid="uid://dogvtta1x4n2u" path="res://scripts/domain/grid/tile.gd" id="1_cyrni"]
 [ext_resource type="Texture2D" uid="uid://dhxcawrtmoi2b" path="res://assets/raw/icon.svg" id="2_84p45"]
 
-[node name="Tile" type="Node2D" unique_id=1338212208]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cyrni"]
+size = Vector2(128, 128)
+
+[node name="Tile" type="Area2D" unique_id=390664057]
 script = ExtResource("1_cyrni")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1981494869]
+shape = SubResource("RectangleShape2D_cyrni")
 
 [node name="_sprite" type="Sprite2D" parent="." unique_id=670558711]
 texture = ExtResource("2_84p45")
 
-[node name="_amount_label" type="Label" parent="." unique_id=123456789]
-offset_left = -64.0
-offset_top = 60.0
-offset_right = 64.0
-offset_bottom = 92.0
+[node name="Control" type="Control" parent="_sprite" unique_id=1948074715]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="_amount_label" type="Label" parent="_sprite/Control" unique_id=123456789]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -84.0
+offset_top = -8.0
+offset_right = 44.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 0
 text = "Amount"
 horizontal_alignment = 1
 vertical_alignment = 1
