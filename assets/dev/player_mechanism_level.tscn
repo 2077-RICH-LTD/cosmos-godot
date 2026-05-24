@@ -1,0 +1,16 @@
+[gd_scene format=4 uid="uid://b4mbljuu4g8hl"]
+
+[ext_resource type="Script" uid="uid://dxcplh4j7q8ma" path="res://scripts/domain/player/player_mechanism_level.gd" id="1_level"]
+[ext_resource type="TileSet" uid="uid://bxn3bchqlv63m" path="res://assets/dev/domain/tilesets/placeholder_isometric_tileset.tres" id="2_is2uv"]
+[ext_resource type="PackedScene" uid="uid://cmxg651nc2h4r" path="res://assets/domain/player/player.tscn" id="3_player"]
+
+[node name="PlayerMechanismLevel" type="Node2D" unique_id=1461470894]
+script = ExtResource("1_level")
+
+[node name="GroundTileLayer" type="TileMapLayer" parent="." unique_id=1210227974]
+y_sort_enabled = true
+tile_map_data = PackedByteArray("AAAEAAEABQAsABQAAAABAP3/BQAsABQAAAD+//n/BQAsABQAAAAHAAUABQAsABQAAAAKAAkABQAsABQAAAD//wQABQAsABQAAAACAAgABQAsABQAAAAFAAwABQAsABQAAAAIAA8ABQAsABQAAAD8/wAABQAsABQAAAD5//z/BQAsABQAAAAMAAIABQAsABQAAAAPAAYABQAsABQAAAAJAP7/BQAsABQAAAAGAPr/BQAsABQAAAADAPb/BQAsABQAAAD3/wIABQAsABQAAAD6/wYABQAsABQAAAD9/woABQAsABQAAAAAAA4ABQAsABQAAAADABIABQAsABQAAAAGABUABQAsABQAAAANAA0ABQAsABQAAAALABMABQAsABQAAAASAAkABQAsABQAAAA=")
+tile_set = ExtResource("2_is2uv")
+
+[node name="Player" parent="." unique_id=2100070828 instance=ExtResource("3_player")]
+z_index = 10

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ct7c8wxqunpn5"
-path="res://.godot/imported/fresh_air_16x16.png-35a7c3028eba1f3170dcd3f13539cff7.ctex"
+uid="uid://dfyat6b2wqtok"
+path="res://.godot/imported/placeholder_isometric_tileset.png-fb42ceed4fa8d32fa87f594431206a5f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/scene/fresh_air_16x16.png"
-dest_files=["res://.godot/imported/fresh_air_16x16.png-35a7c3028eba1f3170dcd3f13539cff7.ctex"]
+source_file="res://assets/dev/raw/tileset/placeholder_isometric_tileset.png"
+dest_files=["res://.godot/imported/placeholder_isometric_tileset.png-fb42ceed4fa8d32fa87f594431206a5f.ctex"]
 
 [params]
 
